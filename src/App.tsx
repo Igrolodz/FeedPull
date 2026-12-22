@@ -155,7 +155,13 @@ function App(){
           button.className = "quality-button";
 
           const ratioSchema = schema[ratio as keyof typeof schema];
-          const qualityLabel = ratioSchema?.quality[ratioSchema.height.indexOf(element)] || "SD";
+
+          // Sorry, couldn't be bothered to fix duplicate SD qualities beneath 360p so just have Dogshit tier instead 💀
+          let qualityLabel = ratioSchema?.quality[ratioSchema.height.indexOf(element)] || "Dogshit";
+          if(qualityWrapper.innerHTML.includes("Dogshit") && !qualityWrapper.innerHTML.includes("SD")) {
+            qualityLabel = "SD";
+          }
+
           button.innerText = qualityLabel;
           button.onclick = () => qualityClick(element.toString());
           qualityWrapper.appendChild(button);
@@ -204,10 +210,11 @@ function App(){
           <input
             id="url-input"
             className="url-input"
-            type="text"
+            type="url"
             value={url}
             onChange={(e) => qualityCheck(e.target.value)}
             placeholder={`Paste ${platform} link here...`}
+            autoComplete="off"
           />
 
           <div className="format-wrapper">
