@@ -144,7 +144,7 @@ export const qualityCheck = async (
       formatClick("video", setFormat, formatRef);
     }
   } catch (error) {
-    console.error("bro pasted invalid link, I suppose:", error);
+    console.error("bro pasted invalid link, I suppose(kashira):", error);
     const videoSettings = document.getElementById("video-settings");
     if (videoSettings) {
       videoSettings.style.height = "0";
