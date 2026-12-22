@@ -28,10 +28,19 @@ def progress_hook(d):
             "eta": None
         }
         print(json.dumps(payload), flush=True)
+        
+def postprocessor_hook(d):
+    if d['postprocessor'] in ('Merger', 'FFmpegExtractAudio') and d['status'] in ('started', 'finished'):
+        print(json.dumps({
+            "status": "processing" if d['status'] == 'started' else "done",
+            "percent": None,
+            "speed": None,
+            "eta": None
+        }), flush=True)
 
 downloads_path = str(Path.home() / "Downloads")
 
-def download(url, quality, format):
+def download(url, quality, format, premiere_compatible):
     format_string = "" 
     global output
     output = "mp4"
@@ -46,17 +55,24 @@ def download(url, quality, format):
         output = "mp3"
     
     ydl_opts = {
-        "outtmpl": f"{downloads_path}/%(title)s.%(ext)s",
+        "outtmpl": f"{downloads_path}/%(title)s-{quality}p.%(ext)s",
         "quiet": True,
         "noprogress": True,
         "progress_hooks": [progress_hook],
+        "postprocessor_hooks": [postprocessor_hook],
         "format": format_string,
         "merge_output_format": output,
         "postprocessors": [{
             "key": "FFmpegExtractAudio",
             "preferredcodec": output,
-        }] if output == "mp3" else []
+        }] if output == "mp3" else [],
     }
+
+    # FFmpegVideoConvertor skips files already in the target container, so re-encode during the merge instead
+    if premiere_compatible and output == "mp4" and quality in ["1440", "2160"]:
+        ydl_opts["postprocessor_args"] = {
+            "merger": ['-c:v', 'libx264', '-preset', 'fast', '-crf', '23', '-c:a', 'aac', '-b:a', '192k']
+        }
     
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -73,9 +89,13 @@ if __name__ == "__main__":
     target_url = sys.argv[1]
     quality = sys.argv[2] if len(sys.argv) > 2 else ""
     format = sys.argv[3] if len(sys.argv) > 3 else ""
+    premiere_compatible = sys.argv[4].lower() == "true" if len(sys.argv) > 4 else False
+    
     # target_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     # target_url = "https://www.youtube.com/watch?v=UbRHOt4EAoY"
-    # quality = "720"
+    # target_url = "https://www.youtube.com/watch?v=5CYlK1w-Du4"
+    # quality = "1080"
     # format = "video"
+    # premiere_compatible = True
     
-    download(target_url, quality, format)
+    download(target_url, quality, format, premiere_compatible)
