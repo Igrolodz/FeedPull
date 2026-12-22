@@ -13,10 +13,13 @@
     z-index: 9999;
 }
 
-.titlebar-title {
+.left-titlebar {
     padding-left: 12px;
     font-size: 13px;
     font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .titlebar-controls{
@@ -45,4 +48,17 @@
 .titlebar-button.close:hover{
     background-color: #e81123;
     color: #fff;
+}
+
+.age-restriction {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #e81123;
+}
+
+.age-restriction svg{
+    width: 16px;
+    height: 16px;
 }
