@@ -40,6 +40,12 @@ function App(){
           logger.textContent += `${data.eta}s`;
         }
       }
+      else if (logger && data.status === "processing") {
+        logger.textContent = "Processing video codec...";
+      }
+      else if (logger && data.status === "done") {
+        logger.textContent = "Processing complete, video is ready!";
+      }
 
     });
     return () => {
