@@ -10,6 +10,7 @@ function App(){
   const [platform, setPlatform] = useState("YouTube");
   const [quality, setQuality] = useState("");
   const [format, setFormat] = useState("video");
+  const [premiereCompatible, setPremiereCompatible] = useState(true);
   const formatRef = useRef(format); 
 
   useEffect(() => {
@@ -48,7 +49,7 @@ function App(){
 
   const handleDownload = async () => {
     try {
-      const response = await invoke("download_video", { url, quality, format });
+      const response = await invoke("download_video", { url, quality, format, premiereCompatible });
       console.log(response);
     } catch (error) {
       console.error("Failed to start download:", error);
@@ -87,22 +88,23 @@ function App(){
     const audioButton = document.getElementById("audio-format");
     const videoButton = document.getElementById("video-format");
     const qualityWrapper = document.getElementById("quality-wrapper");
+    const videoSettings = document.getElementById("video-settings");
     const input = document.getElementById("url-input");
 
     if (audioButton && videoButton) {
       if (format === "audio") {
         audioButton.style.border = "3px solid #F472B6";
         videoButton.style.border = "";
-        if (qualityWrapper && qualityWrapper.innerHTML != "") {
-          qualityWrapper.style.height = "0";
-          qualityWrapper.style.padding = "0";
+        if (qualityWrapper && qualityWrapper.innerHTML != "" && videoSettings) {
+          videoSettings.style.height = "0";
+          videoSettings.style.padding = "0";
         }
       } else {
         videoButton.style.border = "3px solid #F472B6";
         audioButton.style.border = "";
-        if (qualityWrapper && qualityWrapper.innerHTML != "" && input && (input as HTMLInputElement).value != "") {
-          qualityWrapper.style.height = "3em";
-          qualityWrapper.style.padding = "0.2em";
+        if (qualityWrapper && qualityWrapper.innerHTML != "" && input && (input as HTMLInputElement).value != "" && videoSettings) {
+          videoSettings.style.height = "5em";
+          videoSettings.style.padding = "0.2em";
         }
       }
     }
@@ -136,7 +138,8 @@ function App(){
         "Landscape": {height: [2160, 1440, 1080, 720], quality: ["4K", "1440p", "1080p", "720p"]},
         "Portrait": {height: [1920, 1280, 1080, 854], quality: ["1080p", "720p", "480p", "360p"]},
         "Square": {height: [1024, 540, 480, 360], quality: ["1024p", "540p", "480p", "360p"]}
-      }      
+      }
+
       const qualityWrapper = document.getElementById("quality-wrapper");
       if (qualityWrapper) {
         qualityWrapper.innerHTML = "";
@@ -160,17 +163,18 @@ function App(){
       });
 
       const input = document.querySelector("#url-input");
-      if (formatRef.current == "video" && qualityWrapper && qualityWrapper.innerHTML != "" && (input as HTMLInputElement).value != "") {
-        qualityWrapper.style.height = "3em";
-        qualityWrapper.style.padding = "0.2em";
+      const videoSettings = document.getElementById("video-settings");
+      if (formatRef.current == "video" && qualityWrapper && qualityWrapper.innerHTML != "" && (input as HTMLInputElement).value != "" && videoSettings) {
+        videoSettings.style.height = "5em";
+        videoSettings.style.padding = "0.2em";
         formatClick("video");
       }
     } catch (error) {
       console.error("bro pasted invalid link, I suppose:", error);
-      const qualityWrapper = document.getElementById("quality-wrapper");
-      if (qualityWrapper) {
-        qualityWrapper.style.height = "0";
-        qualityWrapper.style.padding = "0";
+      const videoSettings = document.getElementById("video-settings");
+      if (videoSettings) {
+        videoSettings.style.height = "0";
+        videoSettings.style.padding = "0";
       }
     }
     
@@ -211,7 +215,14 @@ function App(){
             <button type="button" id="video-format" className="format-button" onClick={() => formatClick("video")}>Video</button>
           </div>
 
-          <div id="quality-wrapper"></div>
+          <div id="video-settings">
+            <div id="quality-wrapper"></div>
+
+            <div id="premiere-compatibility-wrapper">
+              <input type="checkbox" name="Premiere-compatible" id="premiere-compatible" checked={premiereCompatible} onChange={(e) => setPremiereCompatible(e.target.checked)} />
+               <label htmlFor="premiere-compatible">Premiere Pro compatible</label>
+            </div>
+          </div>
 
           <button className="download-button" onClick={handleDownload} type="button">Download</button>
         </form>
