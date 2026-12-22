@@ -99,7 +99,8 @@ function App(){
 
             <div id="premiere-compatibility-wrapper">
               <input type="checkbox" name="Premiere-compatible" id="premiere-compatible" checked={premiereCompatible} onChange={(e) => setPremiereCompatible(e.target.checked)} />
-               <label htmlFor="premiere-compatible">Premiere Pro compatible</label>
+              <label htmlFor="premiere-compatible" title="Always converts to H.264 when required. Significantly raises processing times.">Premiere Pro compatible</label>
+
             </div>
           </div>
 
