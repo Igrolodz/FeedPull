@@ -2,8 +2,11 @@ import "./styles/titlebar.css";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
 const appWindow = getCurrentWindow();
+interface TitleBarProps{
+  onToggleSettings: () => void;
+}
 
-function TitleBar() {
+function TitleBar({ onToggleSettings }: TitleBarProps) {
   return (
     <div className="titlebar" data-tauri-drag-region>
         <div className="left-titlebar">
@@ -27,6 +30,7 @@ function TitleBar() {
           </div>
         </div>
         <div className="titlebar-controls">
+            <button id="titlebar-settings" className="titlebar-button" onClick={onToggleSettings}>⚙</button>
             <button id="titlebar-minimize" className="titlebar-button" onClick={() => appWindow.minimize()}>−</button>
             <button id="titlebar-maximize" className="titlebar-button" onClick={() => appWindow.toggleMaximize()}>□</button>
             <button id="titlebar-close" className="titlebar-button close" onClick={() => appWindow.close()}>×</button>
