@@ -152,3 +152,18 @@ export const qualityCheck = async (
     }
   }
 };
+
+/**
+ * Animates dots after the given text inside the specified HTMLElement.
+ * @param element - HTMLElement we want to animate
+ * @param text - Text going before the dots
+ * @param intervalTime - How fast it animates in milliseconds
+ */
+export const dotAnimation = (element: HTMLElement, text: string, intervalTime: number = 500) => {
+  let dots = 0;
+  const interval = setInterval(() => {
+    element.textContent = text + ".".repeat(dots);
+    dots = (dots + 1) % 4;
+  }, intervalTime);
+  return () => clearInterval(interval);
+};

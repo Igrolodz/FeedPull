@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { handleDownload, handlePageClick, formatClick, qualityCheck } from "./logic";
+import { handleDownload, handlePageClick, formatClick, qualityCheck, dotAnimation } from "./logic";
 import "./styles/main.css";
 
 
@@ -11,7 +11,8 @@ function App(){
   const [quality, setQuality] = useState("");
   const [format, setFormat] = useState("video");
   const [premiereCompatible, setPremiereCompatible] = useState(true);
-  const formatRef = useRef(format); 
+  const formatRef = useRef(format);
+  const stopDotsRef = useRef<() => void | undefined>(undefined);
 
   useEffect(() => {
     const unlisten = listen<string>("download-log", (event) => {
@@ -41,9 +42,11 @@ function App(){
         }
       }
       else if (logger && data.status === "processing") {
-        logger.textContent = "Processing video codec...";
+        stopDotsRef.current = dotAnimation(logger, "Processing video codec");
       }
       else if (logger && data.status === "done") {
+        stopDotsRef.current?.();
+        stopDotsRef.current = undefined;
         logger.textContent = "Processing complete, video is ready!";
       }
 
