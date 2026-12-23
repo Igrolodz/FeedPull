@@ -27,14 +27,14 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                         <div className="settings-category" id="cookies" onClick={() =>categoryClick("cookies")}>
                             <h3>Cookies</h3>
                         </div>
-                        <div className="settings-category" id="category2" onClick={() =>categoryClick("category2")}>
-                            <h3>Category 2</h3>
+                        <div className="settings-category" id="download" onClick={() =>categoryClick("download")}>
+                            <h3>Download</h3>
                         </div>
                         <div className="settings-category" id="category3" onClick={() =>categoryClick("category3")}>
                             <h3>Category 3</h3>
                         </div>
-                        <div className="settings-category" id="category4" onClick={() =>categoryClick("category4")}>
-                            <h3>Category 4</h3>
+                        <div className="settings-category" id="about" onClick={() =>categoryClick("about")}>
+                            <h3>About</h3>
                         </div>
                     </aside>
                     <main className="settings-panel">
@@ -58,13 +58,13 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                                 <p className="setting-description">Select your primary browser. It will be used to get cookies from it and lift age restrictions.</p>
                             </div>
                         </section>
-                        <section id="category2-panel" className="panel-content">
+                        <section id="download-panel" className="panel-content">
                             <p>Work in progress...</p>
                         </section>
                         <section id="category3-panel" className="panel-content">
                             <p>Work in progress...</p>
                         </section>
-                        <section id="category4-panel" className="panel-content">
+                        <section id="about-panel" className="panel-content">
                             <p>Work in progress...</p>
                         </section>
                     </main>
