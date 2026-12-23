@@ -145,6 +145,8 @@
     padding: 5px;
     border-radius: 4px;
     border: 1px solid oklch(27.4% 0.006 286.033);
+    background-color: oklch(33.089% 0.00876 285.857);
+    color: white;
 }
 
 .setting-description{
