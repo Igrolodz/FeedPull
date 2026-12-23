@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { handleDownload, handlePageClick, formatClick, qualityCheck, dotAnimation } from "./logic";
+import { handleDownload, handlePageClick, formatClick, qualityCheck, dotAnimation } from "./scripts/logic";
 import "./styles/main.css";
 import { SettingsOverlay } from "./SettingsOverlay";
 
