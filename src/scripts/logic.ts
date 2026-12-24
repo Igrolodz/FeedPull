@@ -118,7 +118,7 @@ export const qualityCheck = async (
     }
 
     const topHeights = heights.slice(0, 4).reverse();
-    topHeights.forEach((element) => {
+    topHeights.forEach((element, index) => {
       if (qualityWrapper) {
         const button = document.createElement("button");
         button.id = element.toString();
@@ -126,12 +126,14 @@ export const qualityCheck = async (
         button.className = "quality-button";
 
         const ratioSchema = schema[ratio as keyof typeof schema];
-
+        
         // Sorry, couldn't be bothered to fix duplicate SD qualities beneath 360p so just have Dogshit tier instead 💀
-        let qualityLabel = ratioSchema?.quality[ratioSchema.height.indexOf(element)] || "Dogshit";
-        if (qualityWrapper.innerHTML.includes("Dogshit") && !qualityWrapper.innerHTML.includes("SD")) {
-          qualityLabel = "SD";
-        }
+        const schemaIndex = ratioSchema?.height.indexOf(element) ?? -1;
+        const nextHeight = topHeights[index + 1];
+        const nextHeightIsOutOfSchema = nextHeight !== undefined && !(ratioSchema?.height.includes(nextHeight) ?? false);
+        const qualityLabel = schemaIndex >= 0
+          ? ratioSchema!.quality[schemaIndex]
+          : nextHeightIsOutOfSchema ? "Dogshit" : "SD";
 
         button.innerText = qualityLabel;
         button.onclick = () => qualityClick(element.toString(), setQuality);
