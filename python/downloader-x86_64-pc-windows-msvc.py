@@ -2,6 +2,9 @@ import json
 import sys
 import yt_dlp # type: ignore
 from pathlib import Path
+import os
+
+deno_path = os.getenv("DENO_PATH")
 
 def progress_hook(d):
     if d['status'] == 'downloading':
@@ -38,9 +41,23 @@ def postprocessor_hook(d):
             "eta": None
         }), flush=True)
 
+class StdoutLogger:
+    def debug(self, msg):
+        print(msg, flush=True)
+
+    def info(self, msg):
+        print(msg, flush=True)
+
+    def warning(self, msg):
+        
+        print(msg, flush=True)
+
+    def error(self, msg):
+        print(msg, flush=True)
+
 downloads_path = str(Path.home() / "Downloads")
 
-def download(url, quality, format, premiere_compatible):
+def download(url, quality, format, premiere_compatible, browser):
     format_string = "" 
     global output
     output = "mp4"
@@ -56,6 +73,7 @@ def download(url, quality, format, premiere_compatible):
     
     ydl_opts = {
         "outtmpl": f"{downloads_path}/%(title)s-{quality}p.%(ext)s",
+        # "logger": StdoutLogger(),
         "quiet": True,
         "noprogress": True,
         "progress_hooks": [progress_hook],
@@ -66,7 +84,12 @@ def download(url, quality, format, premiere_compatible):
             "key": "FFmpegExtractAudio",
             "preferredcodec": output,
         }] if output == "mp3" else [],
+        "cookiesfrombrowser": (browser,),
+        "remote_components": ["ejs:github"]
     }
+    
+    if deno_path:
+        ydl_opts["js_runtime"] = {"deno": {"path": deno_path}}
 
     # FFmpegVideoConvertor skips files already in the target container, so re-encode during the merge instead
     if premiere_compatible and output == "mp4" and quality in ["1440", "2160"]:
@@ -78,7 +101,7 @@ def download(url, quality, format, premiere_compatible):
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             ydl.download([url])
     except Exception as e:
-        print(f"Error downloading video: {e}", file=sys.stderr)
+        print(f"Error downloading video: {e}", flush=True)
         sys.exit(1)
         
 if __name__ == "__main__":
@@ -90,12 +113,15 @@ if __name__ == "__main__":
     quality = sys.argv[2] if len(sys.argv) > 2 else ""
     format = sys.argv[3] if len(sys.argv) > 3 else ""
     premiere_compatible = sys.argv[4].lower() == "true" if len(sys.argv) > 4 else False
+    browser = sys.argv[5] if len(sys.argv) > 5 else "none"
     
-    # target_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    # target_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ" #rickroll
     # target_url = "https://www.youtube.com/watch?v=UbRHOt4EAoY"
     # target_url = "https://www.youtube.com/watch?v=5CYlK1w-Du4"
+    # target_url = "https://www.youtube.com/watch?v=x8VYWazR5mE" #viewer discretion advised
     # quality = "1080"
     # format = "video"
     # premiere_compatible = True
+    # browser = "firefox"
     
-    download(target_url, quality, format, premiere_compatible)
+    download(target_url, quality, format, premiere_compatible, browser)
