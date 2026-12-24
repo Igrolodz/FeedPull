@@ -1,22 +1,37 @@
 import { create }from "zustand";
 import { load } from "@tauri-apps/plugin-store";
 
-interface SettingsStore {
+export interface Settings{
     browser: string;
+}
+
+const DEFAULT_SETTINGS: Settings = {
+    browser: "none"
+}
+
+interface SettingsStore extends Settings {
     hydrated: boolean;
     loadSettings: () => Promise<void>;
-    setBrowser: (browser: string) => void;
+    setBrowser: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
 }
 
 const storePromise = load('settings.json', {autoSave: true});
 
-export const useSettingsStore = create<SettingsStore>((set, get) => ({
-    browser: "none",
+export const useSettingsStore = create<SettingsStore>((set) => ({
+    ...DEFAULT_SETTINGS,
     hydrated: false,
+
     loadSettings: async () => {
         const store = await storePromise;
-        const browserSetting = await store.get<string>('browser');
-        set({ browser: browserSetting ?? "none", hydrated: true });
+        const loaded: Partial<Settings> = {};
+
+        for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[]) {
+            const value = await store.get(key);
+            if (value !== undefined) {
+                loaded[key] = value as never;
+            }
+        }
+        set({ ...loaded, hydrated: true });
     },
-    setBrowser: (browser: string) => {set({ browser }), storePromise.then(store => store.set('browser', browser));}
+    setBrowser: (key, value) => {set({ [key]: value }), storePromise.then(store => store.set(key, value));}
 }));
