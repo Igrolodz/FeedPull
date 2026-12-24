@@ -1,3 +1,6 @@
+import { load } from "@tauri-apps/plugin-store";
+
+
 export const categoryClick = (categoryId: string) => {
     console.log(`Category clicked: ${categoryId}`);
     const categories = document.querySelectorAll(".settings-category");
@@ -15,3 +18,8 @@ export const categoryClick = (categoryId: string) => {
     const clickedCategory = document.getElementById(categoryId);
     if(clickedCategory) clickedCategory.classList.add("active");
 }
+
+export const saveSetting = async (key: string, value: any) => {
+    const store = await load('settings.json', {autoSave: true});
+    await store.set(key, value);
+};

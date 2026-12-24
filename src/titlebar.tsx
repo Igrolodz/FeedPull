@@ -1,17 +1,22 @@
 import "./styles/titlebar.css";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { useSettingsStore } from "./stores/useSettingsStore";
+
 
 const appWindow = getCurrentWindow();
 interface TitleBarProps{
   onToggleSettings: () => void;
 }
 
-function TitleBar({ onToggleSettings }: TitleBarProps) {
+function TitleBar({ onToggleSettings}: TitleBarProps) {
+  const browser = useSettingsStore((s) => s.browser);
+  const isUnlocked = browser !== "none" && browser !== "";
+
   return (
     <div className="titlebar" data-tauri-drag-region>
         <div className="left-titlebar">
           <div className="titlebar-title" data-tauri-drag-region>FeedPull</div>
-          <div className="age-restriction" data-tauri-drag-region>
+          <div className={`age-restriction ${isUnlocked ? "unlocked" : ""}`} data-tauri-drag-region>
             <svg
               width="12"
               height="12"

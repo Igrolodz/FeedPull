@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import "./styles/settings.css";
-import { categoryClick } from "./scripts/settings";
+import { categoryClick, saveSetting } from "./scripts/settings";
+import { load } from "@tauri-apps/plugin-store";
+import { useSettingsStore } from "./stores/useSettingsStore";
 
 interface SettingsOverlayProps {
   isOpen: boolean;
@@ -8,12 +10,28 @@ interface SettingsOverlayProps {
 }
 
 export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
-    useEffect(() => {
+    const browser = useSettingsStore((s) => s.browser);
+    const setBrowser = useSettingsStore((s) => s.setBrowser);
 
+
+    useEffect(() => {
         const firstCategory = document.querySelector(".settings-category");
         if(firstCategory) categoryClick(firstCategory.id);
     }, [isOpen, onClose])
 
+    useEffect(() =>{
+        (async () =>{
+            const store = await load('settings.json', {autoSave: true});
+            const browserSetting = await store.get<string>('browser');
+            console.log(`Loaded browser setting: ${browserSetting}`);
+            if(browserSetting)
+            {
+                console.log(`Setting browser to: ${browserSetting}`);
+                const select = document.getElementById("browser-select") as HTMLSelectElement | null;
+                if(select) select.value = browserSetting;
+            }
+        })();
+    }, []);
 
     return(
         <div className={`overlay ${isOpen ? "open" : ""}`}>
@@ -42,7 +60,7 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                             <div className="setting-field">
                                 <div className="setting">
                                     <label htmlFor="browser-select" className="setting-name">Select browser</label>
-                                    <select id="browser-select" className="setting-select">
+                                    <select id="browser-select" className="setting-select" value={browser} onChange={(e) => {setBrowser(e.target.value); (async () => {await saveSetting('browser', e.target.value);})()}}>
                                         <option value="none">None</option>
                                         <option value="chrome">Chrome</option>
                                         <option value="firefox">Firefox</option>

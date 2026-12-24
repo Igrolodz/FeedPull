@@ -124,7 +124,7 @@ function App({ isSettingsOpen, onCloseSettings }: AppProps){
         </div>
       </main>
 
-      <SettingsOverlay isOpen={isSettingsOpen} onClose={onCloseSettings} />
+      <SettingsOverlay isOpen={isSettingsOpen} onClose={onCloseSettings}/>
     </div>
   );
 }
