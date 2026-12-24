@@ -1,13 +1,36 @@
 import yt_dlp # type: ignore
 import sys
+import os
 import json
 
-def extract_metadata(url):
+deno_path = os.getenv("DENO_PATH")
+
+class StdoutLogger:
+    def debug(self, msg):
+        print(msg, flush=True)
+
+    def info(self, msg):
+        print(msg, flush=True)
+
+    def warning(self, msg):
+        
+        print(msg, flush=True)
+
+    def error(self, msg):
+        print(msg, flush=True)
+
+def extract_metadata(url, browser):
     ydl_opts = {
         "quiet": True,
         "noprogress": True,
-        "skip_download": True
+        # "logger": StdoutLogger(),
+        "skip_download": True,
+        "cookiesfrombrowser": (browser,),
+        "remote_components": ["ejs:github"]
     }
+    
+    if deno_path:
+        ydl_opts["js_runtime"] = {"deno": {"path": deno_path}}
     
     try:
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -50,9 +73,10 @@ if __name__ == "__main__":
         sys.exit(1)
         
     target_url = sys.argv[1]
+    browser = sys.argv[2] if len(sys.argv) > 2 else "none"
     # target_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ" # Landscape video
     # target_url = "https://www.youtube.com/shorts/MEtEBatnu7o" # Square video
     # target_url = "https://www.youtube.com/shorts/BIH4oKZXnbM" # Portrait video
     # target_url = "https://www.tiktok.com/@i_trile_i/video/7679626303657528583?is_from_webapp=1&sender_device=pc" # TikTok Portrait video
     
-    extract_metadata(target_url)
+    extract_metadata(target_url, browser)

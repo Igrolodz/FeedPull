@@ -37,14 +37,14 @@ async fn download_video(app: tauri::AppHandle, url: String, quality: String, for
 }
 
 #[tauri::command]
-async fn extract_metadata(app: tauri::AppHandle, url: String) -> Result<String, String> {
+async fn extract_metadata(app: tauri::AppHandle, url: String, browser: String) -> Result<String, String> {
     let deno_path = get_deno_path()?;
 
     let sidecar = app.shell()
         .sidecar("extractor")
         .map_err(|e| e.to_string())?
         .env("DENO_PATH", &deno_path)
-        .args([&url]);
+        .args([&url, &browser]);
 
     let output = sidecar
         .output()

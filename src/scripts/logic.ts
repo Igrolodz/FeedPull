@@ -100,8 +100,11 @@ export const qualityCheck = async (
   formatRef: RefObject<string>
 ) => {
   try {
+    const browser = useSettingsStore.getState().browser;
+
     setUrl(url);
-    const response = await invoke("extract_metadata", { url });
+    const response = await invoke("extract_metadata", { url, browser });
+    console.log(response);
     const availableQualities: { unique_height: number[]; ratio: string } = JSON.parse(response as string);
     const heights = availableQualities.unique_height.reverse();
     const ratio = availableQualities.ratio;
