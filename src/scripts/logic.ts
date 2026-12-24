@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { RefObject } from "react";
+import { useSettingsStore } from "../stores/useSettingsStore";
 
 export const handleDownload = async (
   url: string,
@@ -8,7 +9,9 @@ export const handleDownload = async (
   premiereCompatible: boolean
 ) => {
   try {
-    const response = await invoke("download_video", { url, quality, format, premiereCompatible });
+    const browser = useSettingsStore.getState().browser;
+
+    const response = await invoke("download_video", { url, quality, format, premiereCompatible, browser });
     console.log(response);
   } catch (error) {
     console.error("Failed to start download:", error);
