@@ -12,7 +12,7 @@ const DEFAULT_SETTINGS: Settings = {
 interface SettingsStore extends Settings {
     hydrated: boolean;
     loadSettings: () => Promise<void>;
-    setBrowser: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
+    setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
 }
 
 const storePromise = load('settings.json', {autoSave: true});
@@ -33,5 +33,5 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
         }
         set({ ...loaded, hydrated: true });
     },
-    setBrowser: (key, value) => {set({ [key]: value }), storePromise.then(store => store.set(key, value));}
+    setSetting: (key, value) => {set({ [key]: value }), storePromise.then(store => store.set(key, value));}
 }));

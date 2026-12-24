@@ -11,7 +11,7 @@ interface SettingsOverlayProps {
 
 export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
     const browser = useSettingsStore((s) => s.browser);
-    const setBrowser = useSettingsStore((s) => s.setBrowser);
+    const setSetting = useSettingsStore((s) => s.setSetting);
 
 
     useEffect(() => {
@@ -60,7 +60,7 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                             <div className="setting-field">
                                 <div className="setting">
                                     <label htmlFor="browser-select" className="setting-name">Select browser</label>
-                                    <select id="browser-select" className="setting-select" value={browser} onChange={(e) => {setBrowser(e.target.value); (async () => {await saveSetting('browser', e.target.value);})()}}>
+                                    <select id="browser-select" className="setting-select" value={browser} onChange={(e) => {setSetting('browser', e.target.value); (async () => {await saveSetting('browser', e.target.value);})()}}>
                                         <option value="none">None</option>
                                         <option value="chrome">Chrome</option>
                                         <option value="firefox">Firefox</option>
