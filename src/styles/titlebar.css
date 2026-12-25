@@ -60,10 +60,15 @@
     gap: 4px;
     font-size: 12px;
     color: #e81123;
+    transition: color 0.25s ease;
 }
 
 .age-restriction.unlocked {
     color: rgb(10, 211, 10);
+}
+
+.age-restriction.uncertain {
+    color: #ffcc00;
 }
 
 .age-restriction svg{
