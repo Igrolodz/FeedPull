@@ -8,6 +8,15 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
+*:focus:not(:focus-visible){
+    outline: none;
+}
+*:focus-visible{
+    outline: 2px solid #F472B6;
+    /* outline-offset: 2px; */
+}
+
+
 body{
     margin: 0;
     padding: 0;
