@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 
 deno_path = os.getenv("DENO_PATH")
+appdata = os.getenv("APPDATA", "")
 
 def progress_hook(d):
     if d['status'] == 'downloading':
@@ -84,9 +85,18 @@ def download(url, quality, format, premiere_compatible, browser):
             "key": "FFmpegExtractAudio",
             "preferredcodec": output,
         }] if output == "mp3" else [],
-        "cookiesfrombrowser": (browser,),
         "remote_components": ["ejs:github"]
     }
+    
+    if browser != "none" and browser != "":
+        if browser == "zen":
+            profile_path = os.path.join(appdata, "zen", "Profiles")
+            ydl_opts["cookiesfrombrowser"] = ("firefox", profile_path)
+        elif browser == "librewolf":
+            profile_path = os.path.join(appdata, "LibreWolf", "Profiles")
+            ydl_opts["cookiesfrombrowser"] = ("firefox", profile_path)
+        else:
+            ydl_opts["cookiesfrombrowser"] = (browser,)
     
     if deno_path:
         ydl_opts["js_runtime"] = {"deno": {"path": deno_path}}

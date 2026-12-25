@@ -65,15 +65,15 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                                         <option value="chrome">Chrome</option>
                                         <option value="firefox">Firefox</option>
                                         <option value="edge">Edge</option>
-                                        <option value="safari">Safari</option>
                                         <option value="opera">Opera</option>
                                         <option value="brave">Brave</option>
                                         <option value="vivaldi">Vivaldi</option>
                                         <option value="whale">Whale</option>
-                                        <option value="chromium">Chromium</option>
+                                        <option value="zen">Zen</option>
+                                        <option value="librewolf">LibreWolf</option>
                                     </select>
                                 </div>
-                                <p className="setting-description">Select your primary browser. It will be used to get cookies from it and lift age restrictions.</p>
+                                <p className="setting-description">Select your primary browser. It will be used to get cookies from it and lift age restrictions.<br/><br/>NOTE: Firefox is recommended, Chromium browsers may throw a tantrum.</p>
                             </div>
                         </section>
                         <section id="download-panel" className="panel-content">
