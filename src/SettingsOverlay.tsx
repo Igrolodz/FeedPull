@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import "./styles/settings.css";
-import { categoryClick, saveSetting } from "./scripts/settings";
+import { categoryClick, saveSetting, openLink } from "./scripts/settings";
 import { load } from "@tauri-apps/plugin-store";
 import { useSettingsStore } from "./stores/useSettingsStore";
 
@@ -48,8 +48,8 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                         <div className="settings-category" id="download" onClick={() =>categoryClick("download")}>
                             <h3>Download</h3>
                         </div>
-                        <div className="settings-category" id="category3" onClick={() =>categoryClick("category3")}>
-                            <h3>Category 3</h3>
+                        <div className="settings-category" id="debug" onClick={() =>categoryClick("debug")}>
+                            <h3>Debug</h3>
                         </div>
                         <div className="settings-category" id="about" onClick={() =>categoryClick("about")}>
                             <h3>About</h3>
@@ -79,7 +79,7 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                         <section id="download-panel" className="panel-content">
                             <p>Work in progress...</p>
                         </section>
-                        <section id="category3-panel" className="panel-content">
+                        <section id="debug-panel" className="panel-content">
                             <p>Work in progress...</p>
                         </section>
                         <section id="about-panel" className="panel-content">
