@@ -13,6 +13,7 @@ dist-ssr
 *.local
 python/build
 python/*.spec
+src-tauri/binaries/ffmpeg-*
 
 # Editor directories and files
 .vscode/*
