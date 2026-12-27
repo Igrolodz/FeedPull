@@ -93,11 +93,11 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                                 </div>
                                 <div className="about-footer">
                                     <div className="socials">
-                                        <button id="patreon">
+                                        <button id="patreon" onClick={() => openLink("https://www.patreon.com/cw/IggyTheAxolotl")}>
                                             <img src="src\assets\patreon_logo.png" alt="Patreon Logo" />
                                             Follow on Patreon
                                         </button>
-                                        <button id="tiktok">
+                                        <button id="tiktok" onClick={() => openLink("https://www.tiktok.com/@iggytheaxolotl")}>
                                             <img src="src\assets\tiktok_logo.png" alt="TikTok Logo" />
                                             Follow on TikTok
                                         </button>

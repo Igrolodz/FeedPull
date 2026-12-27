@@ -1,4 +1,5 @@
 import { load } from "@tauri-apps/plugin-store";
+import { openUrl } from "@tauri-apps/plugin-opener";
 
 
 export const categoryClick = (categoryId: string) => {
@@ -22,4 +23,8 @@ export const categoryClick = (categoryId: string) => {
 export const saveSetting = async (key: string, value: any) => {
     const store = await load('settings.json', {autoSave: true});
     await store.set(key, value);
+};
+
+export const openLink = async (url: string): Promise<void> => {
+    await openUrl(url);
 };
