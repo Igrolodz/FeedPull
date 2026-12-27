@@ -12,14 +12,27 @@ fn get_deno_path() -> Result<String, String> {
     Ok(exe_dir.join(deno_name).to_string_lossy().to_string())
 }
 
+fn get_ffmpeg_path() -> Result<String, String> {
+    let exe_dir = std::env::current_exe()
+    .map_err(|e| e.to_string())?
+    .parent()
+    .ok_or("Could not find executable parent directory")?
+    .to_path_buf();
+
+    let ffmpeg_name = if cfg!(windows) { "ffmpeg.exe" } else { "ffmpeg" };
+    Ok(exe_dir.join(ffmpeg_name).to_string_lossy().to_string())
+}
+
 #[tauri::command]
 async fn download_video(app: tauri::AppHandle, url: String, quality: String, format: String, premiere_compatible: bool, browser: String) -> Result<String, String> {
     let deno_path = get_deno_path()?;
+    let ffmpeg_path = get_ffmpeg_path()?;
     
     let sidecar = app.shell()
     .sidecar("downloader")
     .map_err(|e| e.to_string())?
     .env("DENO_PATH", &deno_path)
+    .env("FFMPEG_PATH", &ffmpeg_path)
     .args([&url, &quality, &format, &premiere_compatible.to_string(), &browser]);
 
     let (mut rx, _child) = sidecar.spawn().map_err(|e| e.to_string())?;

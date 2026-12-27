@@ -39,7 +39,8 @@
     "externalBin": [
       "binaries/downloader",
       "binaries/extractor",
-      "binaries/deno"
+      "binaries/deno",
+      "binaries/ffmpeg"
     ]
   }
 }

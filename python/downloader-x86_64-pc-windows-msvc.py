@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 
 deno_path = os.getenv("DENO_PATH")
+ffmpeg_path = os.getenv("FFMPEG_PATH")
 appdata = os.getenv("APPDATA", "")
 
 def progress_hook(d):
@@ -73,7 +74,7 @@ def download(url, quality, format, premiere_compatible, browser):
         output = "mp3"
     
     ydl_opts = {
-        "outtmpl": f"{downloads_path}/%(title)s-{quality}p.%(ext)s",
+        "outtmpl": f"{downloads_path}/%(title)s-%(height)sp.%(ext)s",
         # "logger": StdoutLogger(),
         "quiet": True,
         "noprogress": True,
@@ -100,6 +101,9 @@ def download(url, quality, format, premiere_compatible, browser):
     
     if deno_path:
         ydl_opts["js_runtime"] = {"deno": {"path": deno_path}}
+        
+    if ffmpeg_path:
+        ydl_opts["ffmpeg_location"] = ffmpeg_path
 
     # FFmpegVideoConvertor skips files already in the target container, so re-encode during the merge instead
     if premiere_compatible and output == "mp4" and quality in ["1440", "2160"]:
