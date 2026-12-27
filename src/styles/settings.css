@@ -158,3 +158,90 @@
     font-style: italic;
     letter-spacing: 0.3px;
 }
+
+a{
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+.about-page{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-content{
+    max-width: 600px;
+}
+
+.about-footer{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.socials{
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+}
+
+#patreon{
+    background: #052D49;
+    border: none;
+    color: #F96854;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: --angle 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+#patreon img{
+    height: 36px;
+}
+
+#patreon:hover{
+    /* color: var(--purple-color); */
+    --angle: 200deg;
+    transform: scale(1.05);
+    font-weight: bold;
+    box-shadow: 0 0 15px #F96854;
+}
+
+#tiktok{
+    background: linear-gradient(45deg, #25F4EE 0, #000000 50%, #FE2C55);
+    border: none;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+#tiktok img{
+    height: 36px;
+}
+
+#tiktok:hover{
+    transform: scale(1.05);
+    font-weight: bold;
+    box-shadow: 0 0 15px #000000;
+}

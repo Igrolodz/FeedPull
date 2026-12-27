@@ -83,7 +83,28 @@ export function SettingsOverlay({ isOpen, onClose }: SettingsOverlayProps) {
                             <p>Work in progress...</p>
                         </section>
                         <section id="about-panel" className="panel-content">
-                            <p>Work in progress...</p>
+                            <div className="about-page">
+                                <div className="about-content">
+                                    <h2>Version: 1.0.0</h2>
+                                    <p>App made from editor to editors, meant to make your life just a tiny bit easier with faster downloads and Premiere Pro ready videos.</p>
+                                    <p>If you have any issues, report them on Github page <a href="https://github.com/Igrolodz/FeedPull/issues" target="_blank" rel="noopener noreferrer">here</a>.<br/><span className="setting-description">Or ping me to death on Discord(pleasedontkillme)</span></p>
+                                    <p><br/>Thank you for downloading and using my app!</p>
+                                    <p className="setting-description">Made with 🫧 by Iggy The Axolotl</p>
+                                </div>
+                                <div className="about-footer">
+                                    <div className="socials">
+                                        <button id="patreon">
+                                            <img src="src\assets\patreon_logo.png" alt="Patreon Logo" />
+                                            Follow on Patreon
+                                        </button>
+                                        <button id="tiktok">
+                                            <img src="src\assets\tiktok_logo.png" alt="TikTok Logo" />
+                                            Follow on TikTok
+                                        </button>
+                                    </div>
+                                    <p className="setting-description">© 2026 Axolotl Industries. All rights reserved.</p>
+                                </div>
+                            </div>
                         </section>
                     </main>
                 </div>
